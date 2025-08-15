@@ -1,0 +1,1 @@
+export function toLocal(dt) { return new Date(dt).toLocaleString(); }

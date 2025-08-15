@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - SESSION_SECRET=${SESSION_SECRET:-please_change_me}
+      - MONGODB_URI=mongodb://mongo:27017/applied_stats_lms
+      - RATE_WINDOW_MS=${RATE_WINDOW_MS:-60000}
+      - RATE_MAX=${RATE_MAX:-300}
+      - LOGIN_RATE_MAX=${LOGIN_RATE_MAX:-10}
+    ports:
+      - "3000:3000"
+volumes:
+  mongo_data:

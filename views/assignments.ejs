@@ -1,0 +1,61 @@
+<%- include('layout', { body: (function(){ %>
+  <h3 class="mb-3">Assignments</h3>
+
+  <div class="card p-3 mb-4">
+    <h5>Submit your assignment</h5>
+    <form action="/assignments/upload" method="post" enctype="multipart/form-data" class="row g-2">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="col-md-5">
+        <input type="text" name="title" class="form-control" placeholder="Title (optional)">
+      </div>
+      <div class="col-md-5">
+        <input type="file" name="assignmentFile" class="form-control" required>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="vstack gap-2">
+    <% if (!assignments.length) { %>
+      <div class="text-muted">No submissions yet.</div>
+    <% } %>
+    <% assignments.forEach(a => { %>
+      <div class="card p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <strong><%= a.title %></strong>
+            <div class="small text-muted">By <%= a.studentName %> • <%= toLocal(a.createdAt) %></div>
+            <a class="btn btn-sm btn-outline-primary mt-2" href="/files/assignments/<%= a.fileId %>">Download Submission</a>
+          </div>
+          <div>
+            <% if (a.grade) { %>
+              <span class="badge bg-success">Grade: <%= a.grade %></span>
+            <% } else { %>
+              <span class="badge bg-secondary">Ungraded</span>
+            <% } %>
+          </div>
+        </div>
+        <div class="mt-2">
+          <em>Feedback:</em> <%= a.feedback || '—' %>
+        </div>
+        <% if (isStaff) { %>
+          <form action="/assignments/grade" method="post" class="row g-2 mt-2">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="id" value="<%= a._id %>">
+            <div class="col-md-2">
+              <input type="text" name="grade" class="form-control" placeholder="Grade (e.g., 9/10)">
+            </div>
+            <div class="col-md-8">
+              <input type="text" name="feedback" class="form-control" placeholder="Feedback">
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-outline-success">Save</button>
+            </div>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+<% })() }) %>

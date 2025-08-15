@@ -1,0 +1,21 @@
+<nav class="navbar navbar-dark bg-dark navbar-expand px-3">
+  <a class="navbar-brand" href="/dashboard">Applied Statistics LMS</a>
+  <ul class="navbar-nav ms-3">
+    <% if (user) { %>
+      <li class="nav-item"><a class="nav-link" href="/notes">Notes</a></li>
+      <li class="nav-item"><a class="nav-link" href="/assignments">Assignments</a></li>
+      <li class="nav-item"><a class="nav-link" href="/forum">Forum</a></li>
+      <li class="nav-item"><a class="nav-link" href="/announcements">Announcements</a></li>
+      <li class="nav-item"><a class="nav-link" href="/attendance">Attendance</a></li>
+    <% } %>
+  </ul>
+  <div class="ms-auto text-white-50 small">
+    <% if (user) { %>
+      <span class="me-2">Hi, <strong><%= user.name %></strong> (<%= user.role %>)</span>
+      <form action="/logout" method="post" class="d-inline">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-sm btn-outline-light">Logout</button>
+      </form>
+    <% } %>
+  </div>
+</nav>

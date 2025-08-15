@@ -1,0 +1,30 @@
+<%- include('layout', { body: (function(){ %>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3>Course Notes</h3>
+    <% if (['admin','professor'].includes(user.role)) { %>
+      <form action="/notes" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="text" name="title" class="form-control" placeholder="Title (optional)">
+        <input type="text" name="week" class="form-control" placeholder="Week (e.g., Week 1)">
+        <input type="file" name="noteFile" class="form-control" required>
+        <button class="btn btn-primary">Upload</button>
+      </form>
+    <% } %>
+  </div>
+
+  <ul class="list-group">
+    <% if (!notes.length) { %>
+      <li class="list-group-item text-muted">No notes uploaded yet.</li>
+    <% } %>
+    <% notes.forEach(n => { %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong><%= n.title %></strong>
+          <% if (n.week) { %><span class="badge bg-secondary ms-2"><%= n.week %></span><% } %>
+          <div class="small text-muted">Uploaded by <%= n.uploadedBy %> • <%= toLocal(n.createdAt) %></div>
+        </div>
+        <a class="btn btn-sm btn-outline-primary" href="/files/notes/<%= n.fileId %>">Download</a>
+      </li>
+    <% }) %>
+  </ul>
+<% })() }) %>

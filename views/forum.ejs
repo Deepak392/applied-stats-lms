@@ -1,0 +1,36 @@
+<%- include('layout', { body: (function(){ %>
+  <h3 class="mb-3">Doubt Forum</h3>
+
+  <div class="card p-3 mb-3">
+    <form action="/forum" method="post" class="d-flex gap-2">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input class="form-control" name="question" placeholder="Ask your question…" required>
+      <button class="btn btn-primary">Post</button>
+    </form>
+  </div>
+
+  <div class="vstack gap-2">
+    <% if (!posts.length) { %>
+      <div class="text-muted">No posts yet.</div>
+    <% } %>
+    <% posts.forEach(p => { %>
+      <div class="card p-3 d-flex flex-row justify-content-between align-items-center">
+        <div>
+          <div><strong>Q:</strong> <%= p.question %></div>
+          <div class="small text-muted">By <%= p.authorName %> • <%= toLocal(p.createdAt) %></div>
+        </div>
+        <div>
+          <% if (p.resolved) { %>
+            <span class="badge bg-success">Resolved</span>
+          <% } else if (['admin','professor'].includes(user.role)) { %>
+            <form action="/forum/resolve" method="post" class="d-inline">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="id" value="<%= p._id %>">
+              <button class="btn btn-sm btn-outline-success">Mark Resolved</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% })() }) %>
